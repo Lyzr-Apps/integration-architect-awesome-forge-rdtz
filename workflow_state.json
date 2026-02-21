@@ -1,0 +1,39 @@
+{
+  "app_name": "Integration Research Assistant",
+  "pattern": "manager-subagent-hybrid",
+  "created_at": "2026-02-21",
+  "agent_ids": {
+    "vendor_documentation_researcher": "699942802443fd6bb156f5fa",
+    "comparison_analyst": "6999429493fc697812ccae29",
+    "research_coordinator": "699942ad989b4f2ac3c26b94",
+    "distribution_agent": "699942d2989b4f2ac3c26b97"
+  },
+  "manager_agent_id": "699942ad989b4f2ac3c26b94",
+  "sub_agent_ids": [
+    "699942802443fd6bb156f5fa",
+    "6999429493fc697812ccae29"
+  ],
+  "independent_agent_ids": [
+    "699942d2989b4f2ac3c26b97"
+  ],
+  "rag_ids": {},
+  "schedule_ids": {},
+  "tool_integrations": {
+    "distribution_agent": {
+      "slack": {
+        "action_names": ["SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS"],
+        "provider_uuid": "6980d819100ddff45dec4e81"
+      },
+      "notion": {
+        "action_names": ["NOTION_CREATE_NOTION_PAGE", "NOTION_ADD_PAGE_CONTENT"],
+        "provider_uuid": "6980d819100ddff45dec4e85"
+      }
+    }
+  },
+  "response_schemas": {
+    "vendor_documentation_researcher": "response_schemas/vendor_documentation_researcher_response.json",
+    "comparison_analyst": "response_schemas/comparison_analyst_response.json",
+    "research_coordinator": "response_schemas/research_coordinator_response.json",
+    "distribution_agent": "response_schemas/distribution_agent_response.json"
+  }
+}

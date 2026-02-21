@@ -1,0 +1,44 @@
+{
+  "agent_name": "Vendor Documentation Researcher",
+  "agent_id": "699942802443fd6bb156f5fa",
+  "description": "Expert vendor technology researcher that searches the web for API documentation, security certifications, pricing, and case studies for integration vendor evaluation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "vendors": [
+      {
+        "vendor_name": "string",
+        "api_quality": "string",
+        "sdks_available": "string",
+        "auth_methods": "string",
+        "security_certs": "string",
+        "rate_limits": "string",
+        "pricing_tier": "string",
+        "case_studies": "string",
+        "compatibility_notes": "string",
+        "documentation_urls": "string"
+      }
+    ],
+    "summary": "string",
+    "research_methodology": "string"
+  },
+  "example_response": {
+    "vendors": [
+      {
+        "vendor_name": "sample string",
+        "api_quality": "sample string",
+        "sdks_available": "sample string",
+        "auth_methods": "sample string",
+        "security_certs": "sample string",
+        "rate_limits": "sample string",
+        "pricing_tier": "sample string",
+        "case_studies": "sample string",
+        "compatibility_notes": "sample string",
+        "documentation_urls": "sample string"
+      }
+    ],
+    "summary": "sample string",
+    "research_methodology": "sample string"
+  }
+}

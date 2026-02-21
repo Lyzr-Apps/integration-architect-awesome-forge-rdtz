@@ -1,0 +1,26 @@
+{
+  "agent_name": "Distribution Agent",
+  "agent_id": "699942d2989b4f2ac3c26b97",
+  "description": "Technical communications specialist that formats and distributes integration research reports to Slack channels and Notion pages",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "slack_status": "string",
+    "slack_channel": "string",
+    "slack_message_preview": "string",
+    "notion_status": "string",
+    "notion_page_title": "string",
+    "notion_page_url": "string",
+    "delivery_summary": "string"
+  },
+  "example_response": {
+    "slack_status": "sample string",
+    "slack_channel": "sample string",
+    "slack_message_preview": "sample string",
+    "notion_status": "sample string",
+    "notion_page_title": "sample string",
+    "notion_page_url": "sample string",
+    "delivery_summary": "sample string"
+  }
+}

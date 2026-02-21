@@ -1,0 +1,58 @@
+{
+  "agent_name": "Comparison Analyst",
+  "agent_id": "6999429493fc697812ccae29",
+  "description": "Senior integration analyst that evaluates vendors through structured comparison matrices, trade-off analysis, and implementation risk assessment",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "comparison_matrix": [
+      {
+        "vendor_name": "string",
+        "api_quality_score": "number",
+        "security_score": "number",
+        "integration_complexity_score": "number",
+        "cost_efficiency_score": "number",
+        "overall_score": "number",
+        "strengths": "string",
+        "risks": "string",
+        "implementation_timeline": "string",
+        "required_expertise": "string"
+      }
+    ],
+    "executive_summary": "string",
+    "best_overall": "string",
+    "best_budget": "string",
+    "best_enterprise": "string",
+    "vendors_to_avoid": "string",
+    "implementation_considerations": "string",
+    "migration_path": "string",
+    "testing_strategy": "string",
+    "rollback_plan": "string"
+  },
+  "example_response": {
+    "comparison_matrix": [
+      {
+        "vendor_name": "sample string",
+        "api_quality_score": 0,
+        "security_score": 0,
+        "integration_complexity_score": 0,
+        "cost_efficiency_score": 0,
+        "overall_score": 0,
+        "strengths": "sample string",
+        "risks": "sample string",
+        "implementation_timeline": "sample string",
+        "required_expertise": "sample string"
+      }
+    ],
+    "executive_summary": "sample string",
+    "best_overall": "sample string",
+    "best_budget": "sample string",
+    "best_enterprise": "sample string",
+    "vendors_to_avoid": "sample string",
+    "implementation_considerations": "sample string",
+    "migration_path": "sample string",
+    "testing_strategy": "sample string",
+    "rollback_plan": "sample string"
+  }
+}

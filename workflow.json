@@ -1,0 +1,128 @@
+{
+  "workflow": {
+    "name": "Integration Research Assistant",
+    "description": "A hybrid manager-subagent workflow for integration vendor evaluation. The Research Coordinator manages the Vendor Documentation Researcher and Comparison Analyst sub-agents, then outputs a unified report. The Distribution Agent independently distributes the report to Slack and Notion.",
+    "pattern": "manager-subagent-hybrid",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "System Requirements",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "research_coordinator",
+        "type": "Agent",
+        "label": "Research Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699942ad989b4f2ac3c26b94",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "role": "manager",
+        "managed_agents": ["699942802443fd6bb156f5fa", "6999429493fc697812ccae29"]
+      },
+      {
+        "id": "vendor_researcher",
+        "type": "Agent",
+        "label": "Vendor Documentation Researcher",
+        "nodeCategory": "agent",
+        "agent_id": "699942802443fd6bb156f5fa",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "role": "sub-agent"
+      },
+      {
+        "id": "comparison_analyst",
+        "type": "Agent",
+        "label": "Comparison Analyst",
+        "nodeCategory": "agent",
+        "agent_id": "6999429493fc697812ccae29",
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5",
+        "role": "sub-agent"
+      },
+      {
+        "id": "distribution_agent",
+        "type": "Agent",
+        "label": "Distribution Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699942d2989b4f2ac3c26b97",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "role": "independent",
+        "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS", "NOTION_CREATE_NOTION_PAGE", "NOTION_ADD_PAGE_CONTENT"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Research Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "research_coordinator"},
+      {"source": "research_coordinator", "target": "vendor_researcher"},
+      {"source": "research_coordinator", "target": "comparison_analyst"},
+      {"source": "research_coordinator", "target": "output_node"},
+      {"source": "output_node", "target": "distribution_agent"}
+    ]
+  },
+  "agents": [
+    {
+      "name": "Vendor Documentation Researcher",
+      "agent_id": "699942802443fd6bb156f5fa",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "role": "sub-agent",
+      "tools": [],
+      "response_schema_file": "response_schemas/vendor_documentation_researcher_response.json"
+    },
+    {
+      "name": "Comparison Analyst",
+      "agent_id": "6999429493fc697812ccae29",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1,
+      "role": "sub-agent",
+      "tools": [],
+      "response_schema_file": "response_schemas/comparison_analyst_response.json"
+    },
+    {
+      "name": "Research Coordinator",
+      "agent_id": "699942ad989b4f2ac3c26b94",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "role": "manager",
+      "managed_agents": ["699942802443fd6bb156f5fa", "6999429493fc697812ccae29"],
+      "tools": [],
+      "response_schema_file": "response_schemas/research_coordinator_response.json"
+    },
+    {
+      "name": "Distribution Agent",
+      "agent_id": "699942d2989b4f2ac3c26b97",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "role": "independent",
+      "tools": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS"]
+        },
+        {
+          "tool_name": "notion",
+          "tool_source": "composio",
+          "action_names": ["NOTION_CREATE_NOTION_PAGE", "NOTION_ADD_PAGE_CONTENT"]
+        }
+      ],
+      "response_schema_file": "response_schemas/distribution_agent_response.json"
+    }
+  ]
+}

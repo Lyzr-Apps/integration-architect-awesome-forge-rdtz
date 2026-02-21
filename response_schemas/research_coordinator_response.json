@@ -1,0 +1,82 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "699942ad989b4f2ac3c26b94",
+  "description": "Senior solutions architecture research coordinator that orchestrates vendor evaluation workflows by delegating to the Vendor Documentation Researcher and Comparison Analyst sub-agents, then aggregating findings into a unified recommendation report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "vendor_research": [
+      {
+        "vendor_name": "string",
+        "api_quality": "string",
+        "security_certs": "string",
+        "pricing": "string",
+        "case_studies": "string",
+        "compatibility_notes": "string"
+      }
+    ],
+    "comparison_matrix": [
+      {
+        "vendor_name": "string",
+        "api_quality_score": "number",
+        "security_score": "number",
+        "integration_complexity_score": "number",
+        "cost_efficiency_score": "number",
+        "overall_score": "number",
+        "strengths": "string",
+        "risks": "string"
+      }
+    ],
+    "implementation_considerations": "string",
+    "migration_path": "string",
+    "testing_strategy": "string",
+    "risk_assessment": "string",
+    "final_recommendation": "string",
+    "best_overall": "string",
+    "best_budget": "string",
+    "best_enterprise": "string"
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "vendor_research": [
+      {
+        "vendor_name": "sample string",
+        "api_quality": "sample string",
+        "security_certs": "sample string",
+        "pricing": "sample string",
+        "case_studies": "sample string",
+        "compatibility_notes": "sample string"
+      }
+    ],
+    "comparison_matrix": [
+      {
+        "vendor_name": "sample string",
+        "api_quality_score": 0,
+        "security_score": 0,
+        "integration_complexity_score": 0,
+        "cost_efficiency_score": 0,
+        "overall_score": 0,
+        "strengths": "sample string",
+        "risks": "sample string"
+      }
+    ],
+    "implementation_considerations": "sample string",
+    "migration_path": "sample string",
+    "testing_strategy": "sample string",
+    "risk_assessment": "sample string",
+    "final_recommendation": "sample string",
+    "best_overall": "sample string",
+    "best_budget": "sample string",
+    "best_enterprise": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
